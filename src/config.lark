@@ -1,0 +1,11 @@
+start: declaration+
+declaration: "def" NAME "=" value ";"
+?value: HEX -> number
+      | "$" NAME "$" -> reference
+      | "(" "list" value* ")" -> array
+
+NAME: /[a-z][a-z0-9_]*/
+HEX: /0[xX][0-9a-fA-F]+/
+%ignore /[ \t\r\n]+/
+%ignore /'[^\r\n]*/
+%ignore /(?s:#=.*?=#)/

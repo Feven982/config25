@@ -1,0 +1,10 @@
+.deps/
+.venv/
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+*.toml
+build/
+dist/
+*.zip
