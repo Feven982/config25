@@ -24,6 +24,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_invalid(self):
         for source in (
+            "defx = 0x1;", "def x = (list0x1);",
             "def A = 0x1;", "def _a = 0x1;", "def a = 12;",
             "def x = 0x;", "def x = 0xg;", "def a = 0x1",
             "def a = (list 0x1;", "def x = $bad$;",
@@ -57,3 +58,4 @@ class ConfigTests(unittest.TestCase):
             self.assertNotEqual(failed.returncode, 0)
             self.assertIn(b"1:9", failed.stderr)
             self.assertEqual(output.read_text().strip(), "x = 10")
+
